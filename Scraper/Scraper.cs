@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 
-if (args.Length < 5)
+if (args.Length < 4)
 {
     Console.WriteLine("Usage: scraper <course_domains> <url_template> <course_id> <start_id> [<end_id>]");
     return;
