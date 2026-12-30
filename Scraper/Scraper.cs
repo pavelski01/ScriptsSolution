@@ -192,7 +192,7 @@ static async Task SaveTextAsync(IPage page, string directory)
     await File.WriteAllTextAsync(Path.Combine(directory, "lecture.txt"), await content.First.InnerTextAsync());
 }
 
-static async Task SaveAttachmentsAsync(IBrowserContext context, IPage page, string directory)
+static async Task SaveAttachmentsAsync(IBrowserContext browserContext, IPage page, string directory)
 {
     foreach (var link in await page.Locator(".lecture-attachment a.download").AllAsync())
     {
@@ -200,7 +200,7 @@ static async Task SaveAttachmentsAsync(IBrowserContext context, IPage page, stri
         if (href is null) continue;
 
         var url = new Uri(new Uri(page.Url), href).ToString();
-        var response = await context.APIRequest.GetAsync(url);
+        var response = await browserContext.APIRequest.GetAsync(url);
 
         if (!response.Ok)
         {

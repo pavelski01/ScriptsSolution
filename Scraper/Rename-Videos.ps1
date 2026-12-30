@@ -45,7 +45,7 @@ if (-not $PSBoundParameters.ContainsKey('Number')) {
     $Number = [int]$max.Maximum + 1
 }
 
-$title = $folder.Name -replace '^\d+\s*-\s*' -replace '\s+_\s+[^_]*$'
+$title = $folder.Name -replace '^\d+\s*-\s*(?:\d+(?:\.\d+)+\s+)?' -replace '\s+_\s+[^_]*$'
 Get-ChildItem -LiteralPath $folder.FullName -File |
     Where-Object Name -match '^video(\.mp4|\.[a-z-]+\.vtt)$' |
     ForEach-Object {
